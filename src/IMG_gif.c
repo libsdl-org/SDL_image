@@ -852,7 +852,7 @@ static bool IMG_AnimationDecoderGetNextFrame_Internal(IMG_AnimationDecoder *deco
         int width = LM_to_uint(ctx->buf[4], ctx->buf[5]);
         int height = LM_to_uint(ctx->buf[6], ctx->buf[7]);
         
-        if (width <=0 || height <=0) {
+        if (width <= 0 || height <= 0) {
             return SDL_SetError("Invalid GIF frame dimensions");
         }
         
