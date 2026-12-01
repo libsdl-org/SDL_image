@@ -2420,10 +2420,14 @@ extern SDL_DECLSPEC bool SDLCALL IMG_SaveTGA_IO(SDL_Surface *surface, SDL_IOStre
  *
  * \param surface the SDL surface to save.
  * \param file path on the filesystem to write the new file to.
- * \param quality between 0 and 100. For lossy, 0 gives the smallest size and
- *                100 the largest. For lossless, this parameter is the amount
- *                of effort put into the compression: 0 is the fastest but
- *                gives larger files compared to the slowest, but best, 100.
+ * \param quality between 0 and 100. A value of 100 selects lossless
+ *                compression, where this parameter is the amount of effort put
+ *                into the compression: 0 is the fastest but gives larger files
+ *                compared to the slowest, but best, 100. Any value below 100
+ *                selects lossy compression, where 0 gives the smallest size and
+ *                (values approaching 100) the largest. Use exactly 100.0f for
+ *                lossless output; to leave headroom while staying lossy, use a
+ *                value slightly below 100 (e.g. 99.0f).
  * \returns true on success or false on failure; call SDL_GetError() for more
  *          information.
  *
@@ -2445,10 +2449,14 @@ extern SDL_DECLSPEC bool SDLCALL IMG_SaveWEBP(SDL_Surface *surface, const char *
  * \param dst the SDL_IOStream to save the image data to.
  * \param closeio true to close/free the SDL_IOStream before returning, false
  *                to leave it open.
- * \param quality between 0 and 100. For lossy, 0 gives the smallest size and
- *                100 the largest. For lossless, this parameter is the amount
- *                of effort put into the compression: 0 is the fastest but
- *                gives larger files compared to the slowest, but best, 100.
+ * \param quality between 0 and 100. A value of 100 selects lossless
+ *                compression, where this parameter is the amount of effort put
+ *                into the compression: 0 is the fastest but gives larger files
+ *                compared to the slowest, but best, 100. Any value below 100
+ *                selects lossy compression, where 0 gives the smallest size and
+ *                (values approaching 100) the largest. Use exactly 100.0f for
+ *                lossless output; to leave headroom while staying lossy, use a
+ *                value slightly below 100 (e.g. 99.0f).
  * \returns true on success or false on failure; call SDL_GetError() for more
  *          information.
  *
