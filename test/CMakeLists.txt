@@ -5,6 +5,14 @@ enable_testing()
 set(CMAKE_POSITION_INDEPENDENT_CODE OFF)
 
 set(RESOURCE_FILES
+    grey1.bmp
+    grey1.png
+    grey2.bmp
+    grey2.png
+    grey4.bmp
+    grey4.png
+    grey8.bmp
+    grey8.png
     palette.bmp
     palette.gif
     rgbrgb.ani
