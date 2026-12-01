@@ -452,6 +452,7 @@ ReadImage(SDL_IOStream * src, int len, int height, int cmapSize,
 
     palette = SDL_CreateSurfacePalette(image);
     if (!palette) {
+        SDL_DestroySurface(image);
         return NULL;
     }
     if (cmapSize > palette->ncolors) {
@@ -850,7 +851,11 @@ static bool IMG_AnimationDecoderGetNextFrame_Internal(IMG_AnimationDecoder *deco
         int top = LM_to_uint(ctx->buf[2], ctx->buf[3]);
         int width = LM_to_uint(ctx->buf[4], ctx->buf[5]);
         int height = LM_to_uint(ctx->buf[6], ctx->buf[7]);
-
+        
+        if (width <= 0 || height <= 0) {
+            return SDL_SetError("Invalid GIF frame dimensions");
+        }
+        
         unsigned char localColorMap[3][MAXCOLORMAPSIZE];
         int grayScale = 0;
 
