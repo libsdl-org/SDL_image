@@ -587,6 +587,8 @@ if(SDLIMAGE_AVIF)
         message(STATUS "${PROJECT_NAME}: Using libavif from CMake variable")
         set(SDLIMAGE_AVIF_ENABLED TRUE)
     else()
+        # libavif's libavif-config.cmake depends on BUILD_SHARED_LIBS
+        set(BUILD_SHARED_LIBS ${SDLIMAGE_AVIF_SHARED})
         find_package(libavif "${LIBAVIF_MINIMUM_VERSION}" QUIET ${required})
         if(libavif_FOUND)
             message(STATUS "${PROJECT_NAME}: Using system libavif")
