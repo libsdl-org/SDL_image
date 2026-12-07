@@ -4,10 +4,10 @@
 Build-time tests
 ----------------
 
-Configure with `--enable-tests` (Autotools) or `-DSDLIMAGE_TESTS` (CMake).
+Configure the CMake project with `-DSDLIMAGE_TESTS`.
 
-Run build-time tests in the usual way, for example `make check`
-(Autotools), or `ctest` or `make test` (CMake).
+Run build-time tests in the usual way, for example `ctest` or
+`make test`.
 
 "As-installed" tests
 --------------------
@@ -16,8 +16,7 @@ The tests can be installed alongside the library, allowing them to be
 run on a target platform as a somewhat realistic equivalent of how a
 game would behave.
 
-Configure with `--enable-tests --enable-installed-tests` (Autotools) or
-`-DSDLIMAGE_TESTS -DSDLIMAGE_TESTS_INSTALL` (CMake).
+Configure with `-DSDLIMAGE_TESTS -DSDLIMAGE_TESTS_INSTALL`.
 
 The tests and their required resource files are installed into
 `${libexecdir}/installed-tests/SDL3_image`. When run, they will write

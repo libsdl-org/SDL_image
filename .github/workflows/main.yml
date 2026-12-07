@@ -63,6 +63,7 @@ jobs:
         version: 3-head
         sdl-test: true
         shell: ${{ matrix.platform.shell }}
+        add-to-environment: true
     - name: Set up macOS dependencies
       if: ${{ runner.os == 'macOS' && !matrix.platform.vendored }}
       run: |
@@ -82,6 +83,7 @@ jobs:
           libtiff-dev \
           libwebp-dev \
           zlib1g-dev \
+          gnome-desktop-testing \
           ${NULL+}
     - name: Set up NASM
       uses: ilammy/setup-nasm@v1
@@ -177,6 +179,10 @@ jobs:
           build/CMakeCache.txt
           build/CMakeFiles/*yaml
 
+    - name: Run install-time tests (CMake)
+      if: ${{ runner.os == 'Linux' && !matrix.platform.vendored }}
+      run: |
+        cmake/test/test_installed.sh --prefix "${{ github.workspace }}/prefix_cmake"
     - name: Verify exports files
       if: ${{ matrix.platform.test-exports }}
       run: |
