@@ -768,6 +768,9 @@ SDL_Surface *IMG_LoadICO_IO(SDL_IOStream *src)
 bool IMG_SaveBMP_IO(SDL_Surface *surface, SDL_IOStream *dst, bool closeio)
 {
     if (!IMG_VerifyCanSaveSurface(surface)) {
+        if (closeio) {
+            SDL_CloseIO(dst);
+        }
         return false;
     }
     return SDL_SaveBMP_IO(surface, dst, closeio);
@@ -902,6 +905,9 @@ done:
 bool IMG_SaveCUR_IO(SDL_Surface *surface, SDL_IOStream *dst, bool closeio)
 {
     if (!IMG_VerifyCanSaveSurface(surface)) {
+        if (closeio) {
+            SDL_CloseIO(dst);
+        }
         return false;
     }
     return SaveICOCUR(surface, dst, closeio, ICON_TYPE_CUR);
@@ -923,6 +929,9 @@ bool IMG_SaveCUR(SDL_Surface *surface, const char *file)
 bool IMG_SaveICO_IO(SDL_Surface *surface, SDL_IOStream *dst, bool closeio)
 {
     if (!IMG_VerifyCanSaveSurface(surface)) {
+        if (closeio) {
+            SDL_CloseIO(dst);
+        }
         return false;
     }
     return SaveICOCUR(surface, dst, closeio, ICON_TYPE_ICO);
