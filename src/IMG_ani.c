@@ -233,7 +233,7 @@ static bool ParseInfoList(IMG_AnimationParseContext *parse, Uint32 list_size)
             if (!parse->title) {
                 return false;
             }
-            if (!SDL_ReadIO(src, parse->title, size)) {
+            if (SDL_ReadIO(src, parse->title, size) != size) {
                 return false;
             }
             parse->title[size - 1] = '\0';
@@ -243,7 +243,7 @@ static bool ParseInfoList(IMG_AnimationParseContext *parse, Uint32 list_size)
             if (!parse->author) {
                 return false;
             }
-            if (!SDL_ReadIO(src, parse->author, size)) {
+            if (SDL_ReadIO(src, parse->author, size) != size) {
                 return false;
             }
             parse->author[size - 1] = '\0';
