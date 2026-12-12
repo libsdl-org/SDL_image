@@ -2871,6 +2871,9 @@ bool IMG_CreateGIFAnimationEncoder(IMG_AnimationEncoder *encoder, SDL_Properties
 bool IMG_SaveGIF_IO(SDL_Surface *surface, SDL_IOStream *dst, bool closeio)
 {
     if (!IMG_VerifyCanSaveSurface(surface)) {
+        if (closeio) {
+            SDL_CloseIO(dst);
+        }
         return false;
     }
     IMG_AnimationEncoder *encoder = IMG_CreateAnimationEncoder_IO(dst, closeio, "gif");
