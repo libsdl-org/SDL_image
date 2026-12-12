@@ -120,8 +120,13 @@ SDL_Surface *IMG_LoadSizedSVG_IO(SDL_IOStream *src, int width, int height)
     /* For now just use default units of pixels at 96 DPI */
     image = nsvgParse(data, "px", 96.0f);
     SDL_free(data);
-    if (!image || image->width <= 0.0f || image->height <= 0.0f) {
+    if (!image) {
         SDL_SetError("Couldn't parse SVG image");
+        return NULL;
+    }
+    if (image->width <= 0.0f || image->height <= 0.0f) {
+        SDL_SetError("Zero sized SVG image");
+        nsvgDelete(image);
         return NULL;
     }
 
